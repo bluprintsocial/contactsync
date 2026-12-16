@@ -1,0 +1,72 @@
+/* BLUPRINT form controls: one look on every device, no OS pickers.
+   Colours come from --bp-accent and --bp-tint, set per page. Page styles win wherever they set their own. */
+:root{--bp-accent:#0059FF;--bp-tint:rgba(0,89,255,.1)}
+html{color-scheme:light}
+
+/* number, search, date and time fields: no browser spinners or pickers */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+input::-ms-reveal,input::-ms-clear{display:none}
+input[type=date],input[type=time]{-webkit-appearance:none;-moz-appearance:textfield;appearance:none;cursor:pointer;min-width:0}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{display:none}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+input[type=date]::-webkit-inner-spin-button,input[type=time]::-webkit-inner-spin-button{display:none}
+select{cursor:pointer}
+
+/* autofill keeps the page's colours */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:currentColor;transition:background-color 99999s ease 0s}
+
+/* checkboxes and radios */
+:where(input[type=checkbox]:not([role=switch]),input[type=radio]){-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0 .55em 0 0;padding:0;border:1.5px solid var(--bp-accent);border-radius:6px;background:#fff;display:inline-block;vertical-align:-4px;cursor:pointer;position:relative;transition:background-color .15s,border-color .15s,box-shadow .15s}
+:where(input[type=radio]){border-radius:50%}
+:where(input[type=checkbox]:not([role=switch])):checked{background:var(--bp-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1.5 5.2l3.6 3.3L12.5 1.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 9px no-repeat}
+:where(input[type=checkbox]:not([role=switch])):indeterminate{background:var(--bp-accent) linear-gradient(#fff,#fff) center/10px 2px no-repeat}
+:where(input[type=radio]):checked{background:radial-gradient(circle,var(--bp-accent) 0 4.5px,#fff 5px)}
+:where(input[type=checkbox]:not([role=switch]),input[type=radio]):hover{box-shadow:0 0 0 4px var(--bp-tint)}
+:where(input[type=checkbox]:not([role=switch]),input[type=radio]):focus-visible{outline:2px solid var(--bp-accent);outline-offset:2px}
+:where(input[type=checkbox]:not([role=switch]),input[type=radio]):disabled{opacity:.45;cursor:not-allowed}
+
+/* file pickers */
+input[type=file]{font:inherit;max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;border:1.5px solid var(--bp-accent);color:var(--bp-accent);background:#fff;border-radius:8px;padding:8px 14px;margin-right:12px;cursor:pointer}
+input[type=file]::-webkit-file-upload-button{font:inherit;font-weight:600;border:1.5px solid var(--bp-accent);color:var(--bp-accent);background:#fff;border-radius:8px;padding:8px 14px;margin-right:12px;cursor:pointer}
+
+/* sliders the page hasn't styled */
+:where(input[type=range]){-webkit-appearance:none;appearance:none;background:transparent;min-height:28px;cursor:pointer}
+:where(input[type=range])::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--bp-tint)}
+:where(input[type=range])::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--bp-accent);margin-top:-7px}
+:where(input[type=range])::-moz-range-track{height:6px;border-radius:3px;background:var(--bp-tint)}
+:where(input[type=range])::-moz-range-progress{height:6px;border-radius:3px;background:var(--bp-accent)}
+:where(input[type=range])::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--bp-accent)}
+
+/* the menus that replace the OS pickers */
+.bp-pop{position:fixed;inset:auto;margin:0;z-index:2147483000;box-sizing:border-box;background:#fff;color:#141416;border:1px solid rgba(20,20,40,.12);border-radius:12px;box-shadow:0 14px 36px rgba(10,20,60,.18),0 2px 6px rgba(10,20,60,.08);padding:6px;overflow:auto;max-height:320px;line-height:1.35;text-align:left;-webkit-font-smoothing:antialiased;overscroll-behavior:contain;outline:none}
+.bp-pop::backdrop{display:none}
+.bp-pop:focus,.bp-pop:focus-visible{outline:none!important}
+input[data-bp-type]{cursor:pointer;caret-color:transparent}
+.bp-opt{padding:10px 38px 10px 12px;border-radius:8px;cursor:pointer;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;-webkit-user-select:none}
+.bp-opt.ind{padding-left:22px}
+.bp-opt.act{background:var(--bp-tint)}
+.bp-opt[aria-selected=true]{color:var(--bp-accent);font-weight:600}
+.bp-opt[aria-selected=true]::after{content:"";position:absolute;right:12px;top:50%;width:13px;height:10px;margin-top:-5px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1.5 5.2l3.6 3.3L12.5 1.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1.5 5.2l3.6 3.3L12.5 1.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.bp-opt[aria-disabled=true]{opacity:.4;cursor:default}
+.bp-grp{font-size:.75em;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.55;padding:10px 12px 4px}
+.bp-cal{width:308px;max-height:none;padding:12px}
+.bp-cal .bp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bp-cal .bp-h b{font-weight:600}
+.bp-cal button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bp-cal .bp-nav{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.bp-cal .bp-nav:hover{background:var(--bp-tint)}
+.bp-cal .bp-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.bp-cal .bp-wd{font-size:.72em;font-weight:600;opacity:.5;text-align:center;padding:6px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.bp-cal .bp-d{height:38px;border-radius:8px;font-size:.92em;font-variant-numeric:tabular-nums}
+.bp-cal .bp-d:hover,.bp-cal .bp-d.focus{background:var(--bp-tint)}
+.bp-cal .bp-d.out{opacity:.38}
+.bp-cal .bp-d.today{box-shadow:inset 0 0 0 1.5px var(--bp-accent)}
+.bp-cal .bp-d.sel{background:var(--bp-accent);color:#fff;font-weight:600}
+.bp-cal .bp-d:disabled{opacity:.2;cursor:default;background:transparent}
+.bp-cal .bp-f{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid rgba(20,20,40,.1)}
+.bp-cal .bp-f button{color:var(--bp-accent);font-weight:600;padding:8px 10px;border-radius:8px}
+.bp-cal .bp-f button:hover{background:var(--bp-tint)}
+@media (prefers-reduced-motion:no-preference){.bp-pop{animation:bpIn .12s ease-out}@keyframes bpIn{from{opacity:0;transform:translateY(-4px)}}}
