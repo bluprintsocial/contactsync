@@ -60,32 +60,33 @@ const NAME_ROLES = ['fullname', 'first', 'last'];
 const NOT_IN_NAME = ['phone', 'phone2', 'email', 'website', 'address', 'notes', 'birthday'];
 const HONORIFICS = /^(dr|mr|mrs|ms|miss|prof|shri|smt|er|ca|adv)\.?$/i;
 
+/* Example list. Every number is a made-up 9-digit number (123456701 to 123456723), so no real person's number is shown. */
 const SAMPLE = [
   ['Full Name', 'Designation', 'Company', 'Mobile', 'Email', 'City', '', 'Notes'],
-  [' rajat  KAPOOR ', 'CIO', 'Northwind Motors', '+91 98220-12345', 'rajat.kapoor@northwind-sample.in', 'Pune', '', 'Met at BLUPRINT Week'],
-  ['Priya Raghavan', 'Chief Financial Officer', 'Tata Motors', '9819012345', 'priya.r@tatamotors-sample.in', 'Mumbai', '', 'Met at BLUPRINT Week'],
-  ['ANKIT MEHRA', 'CEO', 'Zeta Logistics', '098 7654 3210', 'ankit@zetalog-sample.in', 'Delhi', '', ''],
-  ['Sneha Kulkarni', 'Head of Design', 'Persistent Systems', '91 99223 34455', 'sneha.k@persistent-sample.in', 'Pune', '', ''],
-  ['rahul sharma', 'Accountant', 'Sharma & Co', '(+91) 90110-22334', '', 'Pune', '', 'Prefers WhatsApp'],
-  ['Fatima Sheikh', 'VP Marketing', 'Nykaa', '9.19876E+11', 'fatima@nykaa-sample.in', 'Mumbai', '', ''],
-  ['Arjun Nair', 'CTO', 'Freshworks', '+91 94470 11223 / +91 80412 34567', 'arjun.nair@freshworks-sample.in', 'Chennai', '', 'Gave two numbers'],
+  [' rajat  KAPOOR ', 'CIO', 'Northwind Motors', '+91 12345-6701', 'rajat.kapoor@northwind-sample.in', 'Pune', '', 'Met at BLUPRINT Week'],
+  ['Priya Raghavan', 'Chief Financial Officer', 'Tata Motors', '123456702', 'priya.r@tatamotors-sample.in', 'Mumbai', '', 'Met at BLUPRINT Week'],
+  ['ANKIT MEHRA', 'CEO', 'Zeta Logistics', '123 456 703', 'ankit@zetalog-sample.in', 'Delhi', '', ''],
+  ['Sneha Kulkarni', 'Head of Design', 'Persistent Systems', '+91 12345 6704', 'sneha.k@persistent-sample.in', 'Pune', '', ''],
+  ['rahul sharma', 'Accountant', 'Sharma & Co', '(+91) 12345-6705', '', 'Pune', '', 'Prefers WhatsApp'],
+  ['Fatima Sheikh', 'VP Marketing', 'Nykaa', '1.23457E+08', 'fatima@nykaa-sample.in', 'Mumbai', '', ''],
+  ['Arjun Nair', 'CTO', 'Freshworks', '+91 12345 6707 / +91 12345 6708', 'arjun.nair@freshworks-sample.in', 'Chennai', '', 'Gave two numbers'],
   ['', '', '', '', '', '', '', ''],
-  ['Kavya Iyer', 'Product Manager', 'Razorpay', '9845012345', 'kavya@razorpay-sample.in', 'Bengaluru', '', ''],
-  ['Vikram Singh Rathore', 'Director', 'Rathore Exports', '+971 50 123 4567', 'vikram@rathore-sample.in', 'Dubai', '', 'UAE number'],
-  ['Meera Joshi', 'CFO', 'Bajaj Finserv', '+91-98190-12345', 'meera.j@bajaj-sample.in', 'Pune', '', ''],
-  ['Rohan Deshpande', 'Founder', 'Kiteworks Studio', '7709 812 345', 'rohan@kiteworks-sample.in', 'Pune', '', ''],
+  ['Kavya Iyer', 'Product Manager', 'Razorpay', '123456709', 'kavya@razorpay-sample.in', 'Bengaluru', '', ''],
+  ['Vikram Singh Rathore', 'Director', 'Rathore Exports', '+971 123 456 710', 'vikram@rathore-sample.in', 'Dubai', '', 'UAE number'],
+  ['Meera Joshi', 'CFO', 'Bajaj Finserv', '+91-12345-6711', 'meera.j@bajaj-sample.in', 'Pune', '', ''],
+  ['Rohan Deshpande', 'Founder', 'Kiteworks Studio', '1234 567 12', 'rohan@kiteworks-sample.in', 'Pune', '', ''],
   ['Aisha Khan', '', '', '8899', '', '', '', ''],
-  ['Siddharth Rao', 'Head of Partnerships', 'Swiggy', '+91 99000 45678', 'sid.rao@swiggy-sample.in', 'Bengaluru', '', ''],
-  ['Neha Gupta', 'Chartered Accountant', 'Gupta Associates', '9123456780', 'neha@guptaassoc-sample.in', 'Delhi', '', ''],
-  ['Karan Malhotra', 'COO', 'Urban Ladder', '919811122233', 'karan@urbanladder-sample.in', 'Bengaluru', '', ''],
-  ['Ishita Banerjee', 'Design Lead', 'Swiggy', '9830098300', 'ishita@swiggy-sample.in', 'Kolkata', '', ''],
-  ['Aditya Verma', 'Analyst', 'Goldman Sachs', '+1 (646) 555-0142', 'aditya.v@gs-sample.com', 'New York', '', 'US number'],
-  ['Pooja Patil', 'HR Manager', 'Infosys', '9970012345', 'pooja.patil@infosys-sample.in', 'Pune', '', ''],
-  ['Manish Agarwal', 'CEO', 'Agarwal Textiles', '9414012345', '', 'Jaipur', '', ''],
-  ['Tanvi Shah', 'Investor', 'Good Capital', '9867012345', 'tanvi@goodcapital-sample.in', 'Mumbai', '', ''],
-  ['Dr. Suresh Menon', 'Medical Director', 'Ruby Hall Clinic', '9890012345', 'suresh.menon@rubyhall-sample.in', 'Pune', '', ''],
-  ['Ritika Chawla', 'Brand Strategist', 'Ogilvy', '9999012345', 'ritika@ogilvy-sample.in', 'Delhi', '', ''],
-  ['Rajat Kapoor', 'CIO', 'Northwind Motors', '9822012345', '', 'Pune', '', 'Listed twice']
+  ['Siddharth Rao', 'Head of Partnerships', 'Swiggy', '+91 12345 6714', 'sid.rao@swiggy-sample.in', 'Bengaluru', '', ''],
+  ['Neha Gupta', 'Chartered Accountant', 'Gupta Associates', '123456715', 'neha@guptaassoc-sample.in', 'Delhi', '', ''],
+  ['Karan Malhotra', 'COO', 'Urban Ladder', '+91123456716', 'karan@urbanladder-sample.in', 'Bengaluru', '', ''],
+  ['Ishita Banerjee', 'Design Lead', 'Swiggy', '123456717', 'ishita@swiggy-sample.in', 'Kolkata', '', ''],
+  ['Aditya Verma', 'Analyst', 'Goldman Sachs', '+1 123 456 718', 'aditya.v@gs-sample.com', 'New York', '', 'US number'],
+  ['Pooja Patil', 'HR Manager', 'Infosys', '123456719', 'pooja.patil@infosys-sample.in', 'Pune', '', ''],
+  ['Manish Agarwal', 'CEO', 'Agarwal Textiles', '123456720', '', 'Jaipur', '', ''],
+  ['Tanvi Shah', 'Investor', 'Good Capital', '123456721', 'tanvi@goodcapital-sample.in', 'Mumbai', '', ''],
+  ['Dr. Suresh Menon', 'Medical Director', 'Ruby Hall Clinic', '123456722', 'suresh.menon@rubyhall-sample.in', 'Pune', '', ''],
+  ['Ritika Chawla', 'Brand Strategist', 'Ogilvy', '123456723', 'ritika@ogilvy-sample.in', 'Delhi', '', ''],
+  ['Rajat Kapoor', 'CIO', 'Northwind Motors', '123456701', '', 'Pune', '', 'Listed twice']
 ];
 /* Two columns the app does not recognise on its own, to show "Add a field" picking from the sheet. */
 (() => {
@@ -95,7 +96,7 @@ const SAMPLE = [
   for (let i = 1; i < SAMPLE.length; i++) SAMPLE[i].push(rel[i - 1] || '', batch[i - 1] || '');
 })();
 /* Demo only: pretend these numbers are already in the signed-in Google account. */
-const DEMO_EXISTING = { '+919867012345': 'Tanvi GC', '+919900045678': 'Sid Swiggy' };
+const DEMO_EXISTING = { '+91123456721': 'Tanvi GC', '+91123456714': 'Sid Swiggy' };
 
 /* ============ state ============ */
 const S = {
@@ -109,6 +110,7 @@ const S = {
   incl: {}, nameEdit: {},
   reviewFilter: 'all', reviewQuery: '', reviewLimit: 10,
   dup: { mode: 'ask', ask: 'once' }, alsoCSV: false, label: null, pasteText: '', sheetNeedsSignIn: null,
+  ocr: null, ocrNote: '',   // ocr: { name, msg, pct } while a PDF or photo is being read
   run: null, result: null
 };
 
@@ -224,7 +226,9 @@ function readWorkbook(wb, name, kind) {
 function handleFile(file) {
   S.fileErr = '';
   if (!file) return;
-  if (!/\.(xlsx|xls|csv|tsv)$/i.test(file.name)) { S.fileErr = 'Please choose an .xlsx, .xls or .csv file.'; render(); return; }
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf' || /^image\//.test(file.type) || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name)) { readScan(file); return; }
+  if (/\.(heic|heif)$/i.test(file.name)) { S.fileErr = 'iPhone HEIC photos can\'t be read here. Take a screenshot of the photo, or export it as JPG, and upload that.'; render(); return; }
+  if (!/\.(xlsx|xls|csv|tsv)$/i.test(file.name)) { S.fileErr = 'Please choose an Excel, CSV, PDF or image file.'; render(); return; }
   if (!window.XLSX) { S.fileErr = 'The spreadsheet reader did not load. Check your connection and refresh the page.'; render(); return; }
   const reader = new FileReader();
   reader.onload = e => {
@@ -272,30 +276,152 @@ function importPrivateSheet() {
     render();
   });
 }
-/* Typed or pasted list: one person per line, "name, number", "name number", or just a number. */
+/* Typed or pasted list: one person per line, "name, number", "name number", or just the number. An email on the line is kept too. */
+const EMAIL_IN = /[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[a-z]{2,}/i;
 function parsePasted(text) {
-  const rows = [['Name', 'Phone']];
+  const rows = [['Name', 'Phone', 'Email', 'Details']];
+  const tidy = n => n.replace(/^\d{1,3}[.)]?\s+/, '').replace(/[,;:|\-]+/g, ' ').replace(/\s+/g, ' ').trim();
   String(text || '').split(/\r?\n/).forEach(line => {
     line = line.trim(); if (!line) return;
-    const cells = line.split('\t');
-    if (cells.length > 1) {
-      const pi = cells.findIndex(c => RX.phone(c.trim()));
-      if (pi > -1) { rows.push([cells.filter((c, i) => i !== pi).join(' ').trim(), cells[pi].trim()]); return; }
+    const em = line.match(EMAIL_IN); const email = em ? em[0] : '';
+    if (em) line = line.replace(em[0], ' ').trim();
+    /* Columns from a PDF table or a spreadsheet paste: the first text cell is the name, other text cells are kept as details. */
+    if (line.includes('\t')) {
+      const cells = [];
+      line.split('\t').map(c => c.trim()).filter(c => c && !/^\d{1,3}[.)]?$/.test(c)).forEach(c => {
+        const m = c.match(PHONE_IN);
+        if (m && !RX.phone(c)) { cells.push(c.slice(0, m.index).trim(), m[0].trim(), c.slice(m.index + m[0].length).trim()); } else cells.push(c);
+      });
+      const parts = cells.filter(Boolean), pi = parts.findIndex(c => RX.phone(c));
+      if (pi > -1) {
+        const text = parts.filter((c, i) => i !== pi);
+        rows.push([tidy(text[0] || ''), parts[pi], email, text.slice(1).join(', ')]); return;
+      }
     }
-    const m = line.match(/(\(?\+?\d[\d\s().\-\/]{6,}\d)/);
-    if (!m) { rows.push([line, '']); return; }
-    const name = (line.slice(0, m.index) + ' ' + line.slice(m.index + m[1].length)).replace(/[,;:|\-]+/g, ' ').replace(/\s+/g, ' ').trim();
-    rows.push([name, m[1].trim()]);
+    const m = line.match(PHONE_IN);
+    if (!m) { rows.push([tidy(line), '', email, '']); return; }
+    rows.push([tidy(line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length)), m[0].trim(), email, '']);
   });
+  [3, 2].forEach(k => { if (rows.slice(1).every(r => !r[k])) rows.forEach(r => r.splice(k, 1)); });
   return rows;
 }
 function importPasted() {
-  S.fileErr = '';
+  S.fileErr = ''; S.ocrNote = '';
   const rows = parsePasted(S.pasteText);
   if (rows.length < 2) { S.fileErr = 'Type or paste at least one phone number.'; render(); return; }
   loadRows(rows, { kind: 'paste', name: 'Typed list' });
   toast(`Loaded ${plural(S.rows.length, 'contact')}`);
   render(); afterImport();
+}
+/* ============ PDF and photo import ============
+   Everything is read in this browser. The PDF reader (pdf.js) and the text recogniser (Tesseract)
+   are downloaded from public CDNs the first time they are needed; the file itself is never uploaded. */
+const SCAN = {
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  tess: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  maxPages: 25
+};
+const scripts = {};
+function loadScript(src) {
+  return scripts[src] || (scripts[src] = new Promise((ok, no) => {
+    const el = document.createElement('script'); el.src = src; el.async = true;
+    el.onload = ok; el.onerror = () => { delete scripts[src]; no(new Error('The reader could not be downloaded. Check your connection and try again.')); };
+    document.head.appendChild(el);
+  }));
+}
+let pdfReady = null, ocrWorker = null;
+async function getPdf() {
+  if (!pdfReady) pdfReady = (async () => {
+    await loadScript(SCAN.pdf);
+    const code = await (await fetch(SCAN.pdfWorker)).text();   // same-origin worker via a blob, so it runs off the main thread
+    window.pdfjsLib.GlobalWorkerOptions.workerPort = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+    return window.pdfjsLib;
+  })().catch(e => { pdfReady = null; throw e; });
+  return pdfReady;
+}
+async function getOcr() {
+  if (ocrWorker) return ocrWorker;
+  await loadScript(SCAN.tess);
+  ocrWorker = await window.Tesseract.createWorker('eng', 1, {
+    logger: m => { if (S.ocr && m.status === 'recognizing text') { S.ocr.pct = Math.round(m.progress * 100); scanProgress(); } }
+  });
+  await ocrWorker.setParameters({ preserve_interword_spaces: '1' });
+  return ocrWorker;
+}
+function scanProgress() {
+  const el = $('#scan-status'); if (!el || !S.ocr) return;
+  el.querySelector('.scan-msg').textContent = S.ocr.msg + (S.ocr.pct != null ? ` ${S.ocr.pct}%` : '');
+  el.querySelector('.scan-bar i').style.width = (S.ocr.pct || 0) + '%';
+}
+async function ocrImage(src) { const w = await getOcr(); const { data } = await w.recognize(src); return data.text || ''; }
+/* PDF text comes as positioned pieces: rebuild lines by height, and put a tab where a wide gap separates columns. */
+function pdfLines(items) {
+  const rows = [];
+  items.filter(i => i.str && i.str.trim()).forEach(i => {
+    const x = i.transform[4], y = i.transform[5], h = Math.abs(i.transform[3]) || 10;
+    let row = rows.find(r => Math.abs(r.y - y) < h * 0.5);
+    if (!row) rows.push(row = { y, h, parts: [] });
+    row.parts.push({ x, w: i.width, s: i.str });
+  });
+  return rows.sort((a, b) => b.y - a.y).map(r => {
+    r.parts.sort((a, b) => a.x - b.x);
+    let line = '', end = null;
+    r.parts.forEach(p => { if (end !== null) { const gap = p.x - end; line += gap > r.h * 1.2 ? '\t' : gap > r.h * 0.15 ? ' ' : ''; } line += p.s; end = p.x + p.w; });
+    return line.trim();
+  });
+}
+/* Photos often misread digits as letters. Fix that only inside long runs that are mostly digits. */
+const fixDigits = l => l.replace(/[+(]?[\dOoIl|S][\dOoIl|S\s().\-]{6,}[\dOoIl|S]/g, m => (m.replace(/\D/g, '').length >= 6 ? m.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/S/g, '5') : m));
+const PHONE_IN = /\(?\+?\d[\d\s().\-\/]{6,}\d/;
+/* Keep only lines that carry a number. A name sitting alone on the line above its number is joined to it. */
+function scanToList(lines) {
+  const out = []; let pending = '';
+  lines.map(l => fixDigits(l).replace(/[ ]{2,}/g, '\t').trim()).filter(Boolean).forEach(l => {
+    if (PHONE_IN.test(l)) {
+      const rest = l.replace(PHONE_IN, '').replace(EMAIL_IN, '').replace(/[^\p{L}]/gu, '');
+      out.push(!rest && pending ? pending + '\t' + l : l); pending = '';
+    } else if (/^[\p{L}][\p{L} .'\-]{1,40}$/u.test(l)) pending = l;
+    else pending = '';
+  });
+  return out;
+}
+async function readScan(file) {
+  S.fileErr = ''; S.ocr = { name: file.name, msg: 'Getting the reader ready…', pct: null }; render();
+  try {
+    let lines = [], note = '';
+    if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+      const lib = await getPdf();
+      const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      const n = Math.min(doc.numPages, SCAN.maxPages);
+      for (let p = 1; p <= n; p++) {
+        S.ocr.msg = `Reading page ${p} of ${n}…`; S.ocr.pct = null; scanProgress();
+        const page = await doc.getPage(p);
+        let pl = pdfLines((await page.getTextContent()).items);
+        if (pl.join('').replace(/\s/g, '').length < 20) {   // a scanned page: no text layer, so read the picture
+          S.ocr.msg = `Reading scanned page ${p} of ${n}…`; scanProgress();
+          const vp = page.getViewport({ scale: 2.2 });
+          const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+          await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          pl = (await ocrImage(c)).split('\n');
+        }
+        lines.push(...pl);
+      }
+      if (doc.numPages > n) note = ` Only the first ${n} of ${doc.numPages} pages were read.`;
+    } else {
+      S.ocr.msg = 'Reading the photo…'; scanProgress();
+      lines = (await ocrImage(file)).split('\n');
+    }
+    const list = scanToList(lines);
+    S.ocr = null;
+    if (!list.length) { S.fileErr = `We couldn't find any phone numbers in ${file.name}. If it's a photo, try a sharper, straight-on picture with good light.`; render(); return; }
+    S.pasteText = list.join('\n'); S.importTab = 'paste';
+    S.ocrNote = `We found ${plural(list.length, 'line')} with a number in ${file.name}.${note} Check them against the original and fix anything misread, then press "Use these numbers".`;
+    render();
+    const t = $('#paste-in'); if (t) t.focus();
+  } catch (e) {
+    S.ocr = null; S.fileErr = `We couldn't read ${file.name}. ${e && e.message ? e.message : ''}`.trim(); render();
+  }
 }
 function afterImport() { const f = $('#sec-format'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
@@ -561,7 +687,7 @@ function downloadVCF() {
   toast(`${plural(list.length, 'contact')} saved to a .vcf file`);
 }
 function downloadTemplate() {
-  const csv = toCSV([['Full Name', 'Designation', 'Company', 'Mobile', 'Email', 'City'], ['ABC', 'Manager', 'Company A', '+91 12345 12345', 'abc@example.com', 'City A'], ['XYZ', 'Director', 'Company B', '12345 67890', '', 'City B']]);
+  const csv = toCSV([['Full Name', 'Designation', 'Company', 'Mobile', 'Email', 'City'], ['ABC', 'Manager', 'Company A', '+91 12345 6789', 'abc@example.com', 'City A'], ['XYZ', 'Director', 'Company B', '123 456 780', '', 'City B']]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'contactsync-template.csv';
   document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
 }
@@ -583,7 +709,7 @@ function heroSection() {
   const ask = S.ccAsk;
   return `<section class="sec hero" id="sec-upload">
     <h1>Save contacts in bulk instantly.</h1>
-    <ol class="how"><li>Upload spreadsheet</li><li>Choose format for saving</li><li>Save to contacts</li></ol>
+    <ol class="how"><li>Upload your list</li><li>Choose format for saving</li><li>Save to contacts</li></ol>
     <div class="panel upload">
       <div class="tabs" role="tablist">
         <button type="button" class="tab" role="tab" aria-selected="${S.importTab === 'file'}" data-act="itab" data-v="file">Upload a file</button>
@@ -591,19 +717,21 @@ function heroSection() {
         <button type="button" class="tab" role="tab" aria-selected="${S.importTab === 'paste'}" data-act="itab" data-v="paste">Type or paste</button>
       </div>
       ${S.importTab === 'file' ? `
-        <label class="drop" id="drop" for="file-in">${IC.upload}<strong>Drop your spreadsheet here or click to browse</strong>
-          <span class="muted small">Excel or CSV, one row per person</span>
-          <input type="file" id="file-in" class="sr" accept=".xlsx,.xls,.csv,.tsv"></label>
+        <label class="drop" id="drop" for="file-in">${IC.upload}<strong>Drop your list here or click to browse</strong>
+          <span class="muted small">Excel or CSV, one row per person. A PDF or a photo of a list works too.</span>
+          <input type="file" id="file-in" class="sr" accept=".xlsx,.xls,.csv,.tsv,.pdf,application/pdf,image/*"></label>
+        ${S.ocr ? `<div class="scan" id="scan-status" role="status"><span class="scan-msg">${esc(S.ocr.msg)}</span><span class="scan-bar"><i style="width:${S.ocr.pct || 0}%"></i></span><span class="muted small">Reading ${esc(S.ocr.name)} in this browser. The file is not uploaded.</span></div>` : ''}
         ${S.fileErr ? `<p class="err-text">${esc(S.fileErr)}</p>` : ''}` : S.importTab === 'sheet' ? `
         <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sheet-url" class="input" style="flex:1;min-width:220px" placeholder="Paste the link to your Google Sheet" aria-label="Google Sheet link" autocomplete="off"><button type="button" class="btn" data-act="sheet">Import</button></div>
         ${S.sheetErr ? `<p class="err-text">${esc(S.sheetErr)}</p>` : ''}
         ${S.sheetNeedsSignIn ? `<div><button type="button" class="btn primary" data-act="sheetsignin">Sign in with Google to read it</button></div>` : ''}` : `
+        ${S.ocrNote ? `<p class="scan-note">${esc(S.ocrNote)}</p>` : ''}
         <label class="field"><span>One person per line: name and number, or just the number</span>
-          <textarea id="paste-in" class="input" data-in="paste" spellcheck="false" placeholder="ABC, 12345 12345&#10;XYZ 1234512345&#10;1234567890">${esc(S.pasteText)}</textarea></label>
+          <textarea id="paste-in" class="input" data-in="paste" spellcheck="false" placeholder="ABC, 12345 6789&#10;XYZ 123456780&#10;123 456 781">${esc(S.pasteText)}</textarea></label>
         <div><button type="button" class="btn" data-act="paste">Use these numbers</button></div>
         ${S.fileErr ? `<p class="err-text">${esc(S.fileErr)}</p>` : ''}`}
       <p class="hint">Your list stays in this browser. It is never uploaded to us; saving sends it straight to your own Google account.</p>
-      ${src ? `<div class="loaded"><span class="dot"></span><span><b>${esc(src.name)}</b> · ${plural(S.rows.length, 'contact')}${src.kind === 'sample' ? ' (example list)' : ''}</span>
+      ${src ? `<div class="loaded"><span class="dot"></span><span><b>${esc(src.name)}</b> · ${plural(S.rows.length, 'contact')}${src.kind === 'sample' ? ' (example list)' : ''}</span>${src.kind === 'sample' ? '<span class="muted small" style="flex-basis:100%">The example uses made-up 9-digit numbers, so no real person\'s number is shown.</span>' : ''}
         ${src.sheets && src.sheets.length > 1 ? `<select class="input sm" style="width:auto" data-ch="sheet" aria-label="Sheet">${src.sheets.map(s => `<option ${s.name === src.sheet ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : ''}
         <button type="button" class="btn sm ghost" data-act="template">${IC.dl} Template</button>
         ${src.kind !== 'sample' ? '<button type="button" class="btn sm ghost" data-act="sample">Try the example list</button>' : ''}</div>` : `<div><button type="button" class="btn sm" data-act="sample">Try the example list</button> <button type="button" class="btn sm ghost" data-act="template">${IC.dl} Template</button></div>`}
@@ -997,7 +1125,7 @@ document.addEventListener('click', async e => {
     case 'home': e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'help': infoModal('help'); break;
     case 'privacy': infoModal('privacy'); break;
-    case 'itab': S.importTab = v; render(); break;
+    case 'itab': S.importTab = v; if (v !== 'paste') S.ocrNote = ''; render(); break;
     case 'sample': loadRows(SAMPLE.map(r => r.slice()), { kind: 'sample', name: 'Example guest list' }); render(); break;
     case 'template': downloadTemplate(); break;
     case 'sheet': { const u = $('#sheet-url'); if (u) importSheetLink(u.value); break; }
@@ -1038,7 +1166,7 @@ document.addEventListener('click', async e => {
     }
     case 'save': {
       if (!DEMO && S.source && S.source.kind === 'sample') {
-        if (!(await confirmModal('Save the example list?', 'These are made-up contacts for trying the tool. Saving them adds them to your real Google account. Upload your own list instead, or continue to test with them and delete the batch afterwards.', 'Save the examples'))) break;
+        if (!(await confirmModal('Save the example list?', 'These are made-up contacts with dummy 9-digit numbers, for trying the tool. Saving them adds them to your real Google account. Upload your own list instead, or continue to test with them and delete the batch afterwards.', 'Save the examples'))) break;
       }
       S.run = null; startSave(); break;
     }

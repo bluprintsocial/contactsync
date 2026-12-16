@@ -271,3 +271,10 @@ input[type=checkbox], input[type=radio] { accent-color: var(--teal); width: 18px
 textarea { resize: vertical; line-height: 1.5; font-variant-numeric: tabular-nums; }
 #accountLine .link { font-size: 14.5px; }
 @media (max-width: 600px) { .seg { display: flex; width: 100%; } .seg button { flex: 1 1 auto; padding: 8px 10px; font-size: 14px; } }
+
+/* PDF / photo reading */
+.scan{display:grid;gap:8px;margin-top:12px;padding:14px 16px;border:1px solid var(--slate-100);border-radius:var(--r-md);background:var(--slate-50)}
+.scan-msg{font-weight:600}
+.scan-bar{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden}
+.scan-bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.scan-note{margin:0 0 10px;padding:12px 14px;border-radius:var(--r-md);background:var(--teal-tint);border:1px solid var(--teal);color:var(--ink);font-size:14.5px;line-height:1.5}
