@@ -26,4 +26,4 @@ Plain static files, no build step. Everything lives in `contactsync/`:
 3. Google OAuth: the client in `config.js` must list `https://www.bluprint.org.in` and `https://bluprint.org.in`
    as Authorized JavaScript origins. Because users reach the app through bluprint.org.in, nothing changes when the Vercel project moves.
 
-Analytics: page views are counted by Vercel Web Analytics on the main site's project (the script loads from bluprint.org.in).
+Analytics: the pages load Vercel Web Analytics from `/contactsync/_vercel/insights/`, which the main site forwards here and `vercel.json` maps to this project's own `/_vercel/insights/`. So visits show up in this project's Analytics tab.
