@@ -14,7 +14,6 @@ Plain static files, no build step. Everything lives in `contactsync/`:
 | `people-api.js` | Google sign-in and saving to Google Contacts (People API) |
 | `config.js` | Google OAuth client ID and defaults |
 | `styles.css`, `page.css` | Styles for the app and the text pages |
-| `download.html` | Windows download page |
 | `privacy.html`, `terms.html` | Privacy policy and terms |
 
 `vercel.json` sends `/` to `/contactsync/` and sets security headers.

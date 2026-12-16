@@ -10,6 +10,11 @@
       "source": "/contactsync",
       "destination": "/contactsync/",
       "permanent": false
+    },
+    {
+      "source": "/contactsync/download.html",
+      "destination": "/contactsync/",
+      "permanent": true
     }
   ],
   "headers": [
