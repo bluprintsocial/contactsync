@@ -38,7 +38,7 @@
   "rewrites": [
     {
       "source": "/contactsync/_vercel/insights/:path*",
-      "destination": "/_vercel/insights/:path*"
+      "destination": "https://contactsync-ten.vercel.app/_vercel/insights/:path*"
     }
   ]
 }
