@@ -226,9 +226,8 @@ function readWorkbook(wb, name, kind) {
 function handleFile(file) {
   S.fileErr = '';
   if (!file) return;
-  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf' || /^image\//.test(file.type) || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name)) { readScan(file); return; }
-  if (/\.(heic|heif)$/i.test(file.name)) { S.fileErr = 'iPhone HEIC photos can\'t be read here. Take a screenshot of the photo, or export it as JPG, and upload that.'; render(); return; }
-  if (!/\.(xlsx|xls|csv|tsv)$/i.test(file.name)) { S.fileErr = 'Please choose an Excel, CSV, PDF or image file.'; render(); return; }
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') { readScan(file); return; }
+  if (!/\.(xlsx|xls|csv|tsv)$/i.test(file.name)) { S.fileErr = 'Please choose an Excel, CSV or PDF file.'; render(); return; }
   if (!window.XLSX) { S.fileErr = 'The spreadsheet reader did not load. Check your connection and refresh the page.'; render(); return; }
   const reader = new FileReader();
   reader.onload = e => {
@@ -414,7 +413,7 @@ async function readScan(file) {
     }
     const list = scanToList(lines);
     S.ocr = null;
-    if (!list.length) { S.fileErr = `We couldn't find any phone numbers in ${file.name}. If it's a photo, try a sharper, straight-on picture with good light.`; render(); return; }
+    if (!list.length) { S.fileErr = `We couldn't find any phone numbers in ${file.name}. If it's a scanned PDF, try a sharper scan.`; render(); return; }
     S.pasteText = list.join('\n'); S.importTab = 'paste';
     S.ocrNote = `We found ${plural(list.length, 'line')} with a number in ${file.name}.${note} Check them against the original and fix anything misread, then press "Use these numbers".`;
     render();
@@ -718,8 +717,8 @@ function heroSection() {
       </div>
       ${S.importTab === 'file' ? `
         <label class="drop" id="drop" for="file-in">${IC.upload}<strong>Drop your list here or click to browse</strong>
-          <span class="muted small">Excel or CSV, one row per person. A PDF or a photo of a list works too.</span>
-          <input type="file" id="file-in" class="sr" accept=".xlsx,.xls,.csv,.tsv,.pdf,application/pdf,image/*"></label>
+          <span class="muted small">Excel, CSV or PDF, one row per person</span>
+          <input type="file" id="file-in" class="sr" accept=".xlsx,.xls,.csv,.tsv,.pdf,application/pdf"></label>
         ${S.ocr ? `<div class="scan" id="scan-status" role="status"><span class="scan-msg">${esc(S.ocr.msg)}</span><span class="scan-bar"><i style="width:${S.ocr.pct || 0}%"></i></span><span class="muted small">Reading ${esc(S.ocr.name)} in this browser. The file is not uploaded.</span></div>` : ''}
         ${S.fileErr ? `<p class="err-text">${esc(S.fileErr)}</p>` : ''}` : S.importTab === 'sheet' ? `
         <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sheet-url" class="input" style="flex:1;min-width:220px" placeholder="Paste the link to your Google Sheet" aria-label="Google Sheet link" autocomplete="off"><button type="button" class="btn" data-act="sheet">Import</button></div>
