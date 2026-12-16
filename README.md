@@ -23,7 +23,7 @@ Plain static files, no build step. Everything lives in `contactsync/`:
 1. Import this repo into Vercel (framework: Other, no build command, output directory: root).
 2. In the **main site's** Vercel project, the routing rule "ContactSync app" rewrites
    `^/contactsync(/.*)?$` → `https://<this-project>.vercel.app/contactsync$1`. Point it at this project's domain.
-3. Google OAuth: the client in `config.js` must list `https://www.bluprint.org.in` and `https://bluprint.org.in`
+3. Google OAuth (Google Cloud project "ContactSync", contactsync-517916, owned by socials.bluprint@gmail.com): the client in `config.js` and `index.html` must list `https://www.bluprint.org.in` and `https://bluprint.org.in`
    as Authorized JavaScript origins. Because users reach the app through bluprint.org.in, nothing changes when the Vercel project moves.
 
 Analytics: the pages load Vercel Web Analytics from `/contactsync/_vercel/insights/`, which the main site forwards here and `vercel.json` maps to this project's own `/_vercel/insights/`. So visits show up in this project's Analytics tab.
