@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download ContactSync</title>
+<meta name="description" content="Download ContactSync for Windows: save contacts in bulk to Google Contacts from a spreadsheet.">
+<meta name="theme-color" content="#f40137">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f40137'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h7' stroke='%23fff' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/contactsync/page.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/contactsync/" aria-label="ContactSync home">Contact<span>Sync</span></a>
+    <nav class="top-links" aria-label="Site">
+      <a href="/contactsync/">Open the tool</a>
+      <a href="/contactsync/download.html" aria-current="page">Download app</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dl-hero">
+    <span class="eyebrow">Downloads</span>
+    <h1>ContactSync for your desktop.</h1>
+    <p class="muted">The same tool as the website, in its own window. Upload a spreadsheet, choose how names should read, and save everyone to Google Contacts.</p>
+  </div>
+
+  <div class="dl-grid">
+    <div class="card">
+      <div class="card-top">
+        <span class="eyebrow">Windows</span>
+        <div class="card-title">ContactSync for Windows</div>
+      </div>
+      <div class="card-body">
+        <dl class="specs">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>File</dt><dd>ContactSync-Setup-1.0.0.exe</dd></div>
+          <div><dt>Size</dt><dd>78 MB</dd></div>
+          <div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
+        </dl>
+        <div>
+          <a id="dl-win" class="btn primary big" href="#" aria-disabled="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13h10"/></svg>
+            <span>Download for Windows</span>
+          </a>
+        </div>
+        <p class="hint" id="dl-note">Free. No account with us needed: you sign in with your own Google account when you save.</p>
+      </div>
+    </div>
+
+    <div class="panel tint">
+      <h3>Installing</h3>
+      <ol class="steps">
+        <li><span><b>Run the installer</b><p>Open ContactSync-Setup-1.0.0.exe and follow the steps. It adds ContactSync to the Start menu.</p></span></li>
+        <li><span><b>If Windows shows a blue warning</b><p>"Windows protected your PC" appears because the app is new. Click <b>More info</b>, then <b>Run anyway</b>.</p></span></li>
+        <li><span><b>Sign in when you save</b><p>Google sign-in opens in your web browser. Choose the account that's on your phone, allow access, then return to the app.</p></span></li>
+      </ol>
+      <p class="hint">On a Mac, or don't want to install anything? <a href="/contactsync/">Use ContactSync in your browser</a>. It does the same thing.</p>
+    </div>
+  </div>
+</main>
+<footer class="wrap foot">
+  <span>ContactSync by BLUPRINT</span>
+  <nav aria-label="Legal"><a href="/contactsync/download.html" aria-current="page">Download for Windows</a><a href="/contactsync/privacy.html">Privacy policy</a><a href="/contactsync/terms.html">Terms</a></nav>
+</footer>
+<script>
+/* Where the Windows installer is hosted. Empty = button shows "coming soon". */
+var WINDOWS_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1qwQLFE-yeKyByqQGihG1XbLf3yQhhvJY&export=download&confirm=t';
+(function () {
+  var a = document.getElementById('dl-win');
+  if (WINDOWS_DOWNLOAD_URL) { a.href = WINDOWS_DOWNLOAD_URL; a.removeAttribute('aria-disabled'); }
+  else { a.querySelector('span').textContent = 'Download available soon'; }
+})();
+</script>
+</body>
+</html>
